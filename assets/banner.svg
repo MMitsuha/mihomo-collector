@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Mihomo Collector — 常驻式 Mihomo 流量监控与运维分析面板</title>
+  <desc id="banner-desc">Mihomo Collector 项目横幅，展示双通道实时采集、SQLite 降采样、多实例汇总与 Prometheus 指标能力。</desc>
+
+  <defs>
+    <!-- Canvas & Card Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="52%" stop-color="#10192e"/>
+      <stop offset="100%" stop-color="#0c1527"/>
+    </linearGradient>
+
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e6ca8" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#273756" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#1cb5a2" stop-opacity="0.44"/>
+    </linearGradient>
+
+    <linearGradient id="panel-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162138" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.97"/>
+    </linearGradient>
+
+    <linearGradient id="panel-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6082c4" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#263552" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#23cdb5" stop-opacity="0.38"/>
+    </linearGradient>
+
+    <linearGradient id="icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#457fff"/>
+      <stop offset="100%" stop-color="#2150d4"/>
+    </linearGradient>
+
+    <linearGradient id="title-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#eef4ff"/>
+      <stop offset="100%" stop-color="#bdd6ff"/>
+    </linearGradient>
+
+    <!-- Chart Curve & Area Gradients -->
+    <linearGradient id="down-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3168fa"/>
+      <stop offset="60%" stop-color="#5a91ff"/>
+      <stop offset="100%" stop-color="#96ccff"/>
+    </linearGradient>
+
+    <linearGradient id="down-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3168fa" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3168fa" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="up-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0dbca5"/>
+      <stop offset="100%" stop-color="#4eead5"/>
+    </linearGradient>
+
+    <linearGradient id="up-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0dbca5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0dbca5" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="bg-wave-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3168fa" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3168fa" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="bg-wave-teal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0dbca5" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0dbca5" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Ambient Radial Glows -->
+    <radialGradient id="glow-blue" cx="18%" cy="20%" r="48%">
+      <stop offset="0%" stop-color="#3168fa" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#3168fa" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#3168fa" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-teal" cx="84%" cy="88%" r="46%">
+      <stop offset="0%" stop-color="#0dbca5" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0dbca5" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0dbca5" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-violet" cx="56%" cy="8%" r="36%">
+      <stop offset="0%" stop-color="#8a5af8" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#8a5af8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle Dot Grid -->
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#8299c2" fill-opacity="0.22"/>
+    </pattern>
+
+    <radialGradient id="grid-fade" cx="48%" cy="48%" r="62%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="72%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <mask id="grid-mask">
+      <rect width="1200" height="320" fill="url(#grid-fade)"/>
+    </mask>
+
+    <!-- Shadows -->
+    <filter id="icon-shadow" x="-30%" y="-25%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2255e0" flood-opacity="0.45"/>
+    </filter>
+
+    <filter id="panel-shadow" x="-10%" y="-12%" width="120%" height="132%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#040814" flood-opacity="0.52"/>
+    </filter>
+
+    <clipPath id="card-clip">
+      <rect x="1" y="1" width="1198" height="318" rx="22"/>
+    </clipPath>
+
+    <clipPath id="chart-clip">
+      <rect x="706" y="144" width="430" height="96" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 0.34; }
+      50% { opacity: 0.08; }
+    }
+    .live-ring {
+      animation: pulse-ring 2.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .live-ring { animation: none; }
+    }
+  </style>
+
+  <!-- Clipped Hero Background & Layers -->
+  <g clip-path="url(#card-clip)">
+    <!-- Base Canvas -->
+    <rect x="1" y="1" width="1198" height="318" fill="url(#bg-grad)"/>
+
+    <!-- Ambient Mesh Glows -->
+    <rect width="1200" height="320" fill="url(#glow-blue)"/>
+    <rect width="1200" height="320" fill="url(#glow-teal)"/>
+    <rect width="1200" height="320" fill="url(#glow-violet)"/>
+
+    <!-- Technical Coordinate Grid -->
+    <rect width="1200" height="320" fill="url(#dot-grid)" mask="url(#grid-mask)"/>
+
+    <!-- Decorative Ambient Telemetry Waves -->
+    <path d="M0 290 C130 268, 220 302, 340 278 C460 254, 540 286, 670 258 C810 228, 960 272, 1200 242 L1200 320 L0 320 Z" fill="url(#bg-wave-blue)"/>
+    <path d="M0 290 C130 268, 220 302, 340 278 C460 254, 540 286, 670 258 C810 228, 960 272, 1200 242" fill="none" stroke="#3b76ff" stroke-opacity="0.22" stroke-width="1.2"/>
+
+    <path d="M0 304 C170 288, 290 310, 450 292 C600 275, 760 305, 930 282 C1045 266, 1130 282, 1200 274 L1200 320 L0 320 Z" fill="url(#bg-wave-teal)"/>
+    <path d="M0 304 C170 288, 290 310, 450 292 C600 275, 760 305, 930 282 C1045 266, 1130 282, 1200 274" fill="none" stroke="#0dbca5" stroke-opacity="0.2" stroke-width="1"/>
+
+    <!-- ==================== LEFT: BRAND & COPY ==================== -->
+    <g transform="translate(0, 8)">
+      <!-- Eyebrow Live Pill -->
+      <g>
+        <rect x="56" y="42" width="214" height="28" rx="14" fill="#182746" fill-opacity="0.88" stroke="#3a5791" stroke-opacity="0.55" stroke-width="1"/>
+        <circle cx="74" cy="56" r="7" fill="#11bc86" class="live-ring"/>
+        <circle cx="74" cy="56" r="3.6" fill="#1dd197"/>
+        <text x="89" y="60" class="mono" font-size="11" font-weight="600" letter-spacing="1" fill="#a8c7ff">LIVE TELEMETRY ENGINE</text>
+      </g>
+
+      <!-- App Icon Mark (Faithful Elevated Edition of app/icon.svg) -->
+      <g filter="url(#icon-shadow)">
+        <rect x="56" y="92" width="60" height="60" rx="16" fill="url(#icon-grad)"/>
+        <rect x="56.75" y="92.75" width="58.5" height="58.5" rx="15.25" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.2"/>
+        <g transform="translate(56, 92) scale(1.5)">
+          <path d="M7 25 15 12 22 24 26 17 33 28" fill="none" stroke="#a2eaff" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m7 25 7-8 5 6 7-12 7 14" fill="none" stroke="#ffffff" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+
+      <!-- Brand Title & Descriptor -->
+      <text x="134" y="130" class="sans" font-size="42" font-weight="750" letter-spacing="-1.1" fill="url(#title-grad)">Mihomo Collector</text>
+      <text x="136" y="151" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.7" fill="#7c96c0">TRAFFIC OBSERVABILITY &amp; OPS CONSOLE</text>
+
+      <!-- Chinese Tagline -->
+      <text x="56" y="196" class="sans" font-size="17" font-weight="500" fill="#d2def4">常驻式 Mihomo 流量监控、规则诊断与多实例运维分析面板</text>
+
+      <!-- Feature Chips Row -->
+      <g class="mono" font-size="11.5" font-weight="600">
+        <!-- Chip 1 -->
+        <rect x="56" y="224" width="104" height="30" rx="9" fill="#152038" fill-opacity="0.92" stroke="#2c3f63" stroke-width="1"/>
+        <circle cx="72" cy="239" r="3.5" fill="#4f86ff"/>
+        <text x="83" y="243" fill="#dce7fc">WS / HTTP</text>
+
+        <!-- Chip 2 -->
+        <rect x="170" y="224" width="112" height="30" rx="9" fill="#152038" fill-opacity="0.92" stroke="#2c3f63" stroke-width="1"/>
+        <circle cx="186" cy="239" r="3.5" fill="#23cdb5"/>
+        <text x="197" y="243" fill="#dce7fc">SQLite WAL</text>
+
+        <!-- Chip 3 -->
+        <rect x="292" y="224" width="138" height="30" rx="9" fill="#152038" fill-opacity="0.92" stroke="#2c3f63" stroke-width="1"/>
+        <circle cx="308" cy="239" r="3.5" fill="#a27bff"/>
+        <text x="319" y="243" fill="#dce7fc">Multi-Instance</text>
+
+        <!-- Chip 4 -->
+        <rect x="440" y="224" width="112" height="30" rx="9" fill="#152038" fill-opacity="0.92" stroke="#2c3f63" stroke-width="1"/>
+        <circle cx="456" cy="239" r="3.5" fill="#ffa148"/>
+        <text x="467" y="243" fill="#dce7fc">Prometheus</text>
+      </g>
+    </g>
+
+    <!-- ==================== RIGHT: TELEMETRY PREVIEW CARD ==================== -->
+    <g filter="url(#panel-shadow)">
+      <rect x="688" y="28" width="466" height="264" rx="16" fill="url(#panel-grad)" stroke="url(#panel-border)" stroke-width="1.1"/>
+    </g>
+
+    <!-- Panel Header -->
+    <g>
+      <circle cx="711" cy="49" r="3.5" fill="#314468"/>
+      <circle cx="723" cy="49" r="3.5" fill="#314468"/>
+      <circle cx="735" cy="49" r="3.5" fill="#314468"/>
+      <text x="750" y="53" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="#8fa4c9">TRAFFIC OVERVIEW · 24H</text>
+
+      <!-- Live Channel Badge -->
+      <rect x="1048" y="39" width="88" height="21" rx="10.5" fill="#10352c" stroke="#1e8e75" stroke-opacity="0.65" stroke-width="1"/>
+      <circle cx="1062" cy="49.5" r="3" fill="#34d399"/>
+      <text x="1071" y="53" class="mono" font-size="10" font-weight="600" fill="#5eead4">WS · 2.0s</text>
+
+      <line x1="689" y1="68" x2="1153" y2="68" stroke="#23324f" stroke-width="1"/>
+    </g>
+
+    <!-- KPI Cards Trio -->
+    <g>
+      <!-- KPI 1: Download -->
+      <rect x="706" y="80" width="136" height="52" rx="10" fill="#16223b" stroke="#27395c" stroke-width="1"/>
+      <rect x="716" y="91" width="3" height="10" rx="1.5" fill="#4f86ff"/>
+      <text x="725" y="100" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#889ec2">DOWNLOAD</text>
+      <text x="716" y="122" class="sans" font-size="15.5" font-weight="700" fill="#f1f5ff">128.4</text>
+      <text x="765" y="122" class="mono" font-size="10" font-weight="600" fill="#889ec2">GB</text>
+      <rect x="793" y="108" width="40" height="16" rx="5" fill="#11342c"/>
+      <text x="813" y="119.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#34d399">+12%</text>
+
+      <!-- KPI 2: Upload -->
+      <rect x="853" y="80" width="136" height="52" rx="10" fill="#16223b" stroke="#27395c" stroke-width="1"/>
+      <rect x="863" y="91" width="3" height="10" rx="1.5" fill="#23cdb5"/>
+      <text x="872" y="100" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#889ec2">UPLOAD</text>
+      <text x="863" y="122" class="sans" font-size="15.5" font-weight="700" fill="#f1f5ff">19.6</text>
+      <text x="903" y="122" class="mono" font-size="10" font-weight="600" fill="#889ec2">GB</text>
+      <rect x="935" y="108" width="45" height="16" rx="5" fill="#1b2d52"/>
+      <text x="957.5" y="119.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#8cb4ff">99.4%</text>
+
+      <!-- KPI 3: Active Connections -->
+      <rect x="1000" y="80" width="136" height="52" rx="10" fill="#16223b" stroke="#27395c" stroke-width="1"/>
+      <rect x="1010" y="91" width="3" height="10" rx="1.5" fill="#a27bff"/>
+      <text x="1019" y="100" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.6" fill="#889ec2">ACTIVE CONNS</text>
+      <text x="1010" y="122" class="sans" font-size="15.5" font-weight="700" fill="#f1f5ff">342</text>
+      <text x="1047" y="122" class="mono" font-size="10" font-weight="600" fill="#889ec2">· 3 nodes</text>
+    </g>
+
+    <!-- Trend Plot Container -->
+    <rect x="706" y="144" width="430" height="96" rx="10" fill="#0d1424" stroke="#202e4a" stroke-width="1"/>
+
+    <g clip-path="url(#chart-clip)">
+      <!-- Dashed Gridlines -->
+      <line x1="706" y1="168" x2="1136" y2="168" stroke="#22314f" stroke-width="1" stroke-dasharray="3 4"/>
+      <line x1="706" y1="192" x2="1136" y2="192" stroke="#22314f" stroke-width="1" stroke-dasharray="3 4"/>
+      <line x1="706" y1="216" x2="1136" y2="216" stroke="#22314f" stroke-width="1" stroke-dasharray="3 4"/>
+
+      <!-- Download Area & Curve -->
+      <path d="M706 218 C734 214, 750 194, 774 196 C798 198, 814 211, 838 202 C862 193, 880 174, 904 179 C928 184, 946 164, 974 162 C1002 160, 1020 189, 1048 184 C1076 179, 1102 168, 1136 176 L1136 240 L706 240 Z" fill="url(#down-fill)"/>
+      <path d="M706 218 C734 214, 750 194, 774 196 C798 198, 814 211, 838 202 C862 193, 880 174, 904 179 C928 184, 946 164, 974 162 C1002 160, 1020 189, 1048 184 C1076 179, 1102 168, 1136 176" fill="none" stroke="url(#down-stroke)" stroke-width="2.3" stroke-linecap="round"/>
+
+      <!-- Upload / Direct Area & Curve -->
+      <path d="M706 229 C738 227, 756 216, 782 218 C808 220, 826 226, 854 219 C882 212, 902 204, 930 208 C952 211, 960 197, 974 198 C996 200, 1020 214, 1052 210 C1084 206, 1108 198, 1136 204 L1136 240 L706 240 Z" fill="url(#up-fill)"/>
+      <path d="M706 229 C738 227, 756 216, 782 218 C808 220, 826 226, 854 219 C882 212, 902 204, 930 208 C952 211, 960 197, 974 198 C996 200, 1020 214, 1052 210 C1084 206, 1108 198, 1136 204" fill="none" stroke="url(#up-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+
+      <!-- Peak Crosshair & Nodes -->
+      <line x1="974" y1="144" x2="974" y2="240" stroke="#7aa8ff" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="3 3"/>
+      <circle cx="974" cy="162" r="8" fill="#3168fa" fill-opacity="0.3"/>
+      <circle cx="974" cy="162" r="3.8" fill="#ffffff" stroke="#3168fa" stroke-width="2"/>
+      <circle cx="974" cy="198" r="3.2" fill="#23cdb5" stroke="#0d1424" stroke-width="1.5"/>
+
+      <!-- Floating Peak Tooltip -->
+      <rect x="988" y="151" width="124" height="27" rx="7" fill="#182542" fill-opacity="0.96" stroke="#3c5a94" stroke-width="1"/>
+      <text x="998" y="168" class="mono" font-size="10.5" font-weight="700" fill="#eef4ff">42.8 MB/s</text>
+      <line x1="1067" y1="158" x2="1067" y2="171" stroke="#324770" stroke-width="1"/>
+      <text x="1075" y="167.8" class="mono" font-size="9" font-weight="600" fill="#7eb4ff">PEAK</text>
+    </g>
+
+    <!-- Bottom Row: Proxy/Direct Ratio Bar + Mini Activity Heatmap -->
+    <g>
+      <!-- Left: Split Ratio Bar -->
+      <text x="706" y="261" class="mono" font-size="9.5" font-weight="600" fill="#889ec2">PROXY 68%</text>
+      <text x="902" y="261" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#5cd6c4">DIRECT 32%</text>
+      <rect x="706" y="268" width="196" height="7" rx="3.5" fill="#1c2944"/>
+      <rect x="706" y="268" width="132" height="7" rx="3.5" fill="#3168fa"/>
+      <rect x="841" y="268" width="61" height="7" rx="3.5" fill="#0dbca5"/>
+
+      <!-- Right: Compact 7x24 Activity Heatmap Strip -->
+      <text x="932" y="261" class="mono" font-size="9.5" font-weight="600" fill="#889ec2">ACTIVITY HEATMAP</text>
+      <text x="1136" y="261" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#63799e">7×24</text>
+      <g transform="translate(932, 266)">
+        <rect x="0"   y="0" width="9" height="9" rx="2.5" fill="#1a2742"/>
+        <rect x="13"  y="0" width="9" height="9" rx="2.5" fill="#1f3563"/>
+        <rect x="26"  y="0" width="9" height="9" rx="2.5" fill="#274ca1"/>
+        <rect x="39"  y="0" width="9" height="9" rx="2.5" fill="#3168fa"/>
+        <rect x="52"  y="0" width="9" height="9" rx="2.5" fill="#2b55bd"/>
+        <rect x="65"  y="0" width="9" height="9" rx="2.5" fill="#1f3563"/>
+        <rect x="78"  y="0" width="9" height="9" rx="2.5" fill="#1b4d54"/>
+        <rect x="91"  y="0" width="9" height="9" rx="2.5" fill="#128a7a"/>
+        <rect x="104" y="0" width="9" height="9" rx="2.5" fill="#23cdb5"/>
+        <rect x="117" y="0" width="9" height="9" rx="2.5" fill="#3168fa"/>
+        <rect x="130" y="0" width="9" height="9" rx="2.5" fill="#588dff"/>
+        <rect x="143" y="0" width="9" height="9" rx="2.5" fill="#2e5ed4"/>
+        <rect x="156" y="0" width="9" height="9" rx="2.5" fill="#23458c"/>
+        <rect x="169" y="0" width="9" height="9" rx="2.5" fill="#18786e"/>
+        <rect x="182" y="0" width="9" height="9" rx="2.5" fill="#23cdb5"/>
+        <rect x="195" y="0" width="9" height="9" rx="2.5" fill="#1f3563"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Frame Border -->
+  <rect x="1" y="1" width="1198" height="318" rx="22" fill="none" stroke="url(#border-grad)" stroke-width="1.2"/>
+</svg>
