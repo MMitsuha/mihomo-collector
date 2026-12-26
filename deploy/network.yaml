@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mihomo-collector
+spec:
+  selector:
+    app: mihomo-collector
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: mihomo-tls
+spec:
+  secretName: mihomo-tls
+  dnsNames: [${COLLECTOR_HOST}]
+  issuerRef:
+    name: ${TLS_ISSUER}
+    kind: ClusterIssuer
+  duration: 24h
+  renewBefore: 8h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: mihomo-lan
+spec:
+  ipAllowList:
+    sourceRange: ${ALLOWED_CIDRS}
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: mihomo-https
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: mihomo-http
+spec:
+  entryPoints: [web]
+  routes:
+    - kind: Rule
+      match: Host(`${COLLECTOR_HOST}`)
+      middlewares:
+        - name: mihomo-https
+      services:
+        - kind: TraefikService
+          name: noop@internal
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: mihomo-https
+spec:
+  entryPoints: [websecure]
+  routes:
+    - kind: Rule
+      match: Host(`${COLLECTOR_HOST}`)
+      middlewares:
+        - name: mihomo-lan
+      services:
+        - name: mihomo-collector
+          port: 3000
+  tls:
+    secretName: mihomo-tls

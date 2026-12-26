@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mihomo-collector
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mihomo-collector
+  template:
+    metadata:
+      labels:
+        app: mihomo-collector
+      annotations:
+        gitlab.com/job-id: "__JOB_ID__"
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        kubernetes.io/hostname: "__NODE_NAME__"
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      imagePullSecrets:
+        - name: mihomo-registry
+      containers:
+        - name: collector
+          image: __COLLECTOR_IMAGE__
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: TZ
+              value: Asia/Shanghai
+            - name: RELEASE_IMAGE
+              value: __COLLECTOR_IMAGE__
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          readinessProbe:
+            httpGet:
+              path: /api/ready
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          volumeMounts:
+            - name: config
+              mountPath: /app/config.json
+              subPath: config.json
+              readOnly: true
+            - name: database
+              mountPath: /data
+      volumes:
+        - name: config
+          secret:
+            secretName: mihomo-runtime
+            defaultMode: 0440
+            items:
+              - key: config.json
+                path: config.json
+        - name: database
+          persistentVolumeClaim:
+            claimName: mihomo-data

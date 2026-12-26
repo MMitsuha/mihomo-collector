@@ -134,6 +134,10 @@ npm start
 - 节点使用连接的 `chains[0]`，策略组链路取 `chains.slice(1)`。筛选单个节点或开启「仅代理」时按连接明细汇总。缺少出站信息的连接归入「未知节点」。
 - 两次采样之间结束的连接及最后传输的字节可能缺少归属，用户和网站明细之和可能小于全局总量，可在「归属覆盖率」指标中直观观测。启用 WebSocket 通道可显著降低短连接漏采率。
 
+## Kubernetes 部署
+
+参见 [GitLab CI 与 Kubernetes 部署指南](docs/deployment.md)。可运行 `ruby deploy/check.rb` 离线检查示例清单。
+
 ## 许可证
 
 [MIT](LICENSE)

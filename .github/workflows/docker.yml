@@ -25,6 +25,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
       - run: npm test
+      - run: ruby deploy/check.rb
       - if: github.event_name == 'pull_request'
         run: docker build .
 

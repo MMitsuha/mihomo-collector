@@ -1,0 +1,64 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "parent_pipeline" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+
+default:
+  tags: [docker, amd64]
+
+stages: [validate, deploy, verify]
+
+validate:
+  stage: validate
+  image: node:24-bookworm-slim
+  environment:
+    name: production
+    action: prepare
+  script:
+    - node deploy/preflight.mjs
+  artifacts:
+    paths: [config.sha256, expected-instances.json]
+    access: none
+    expire_in: 1 day
+
+deploy:
+  stage: deploy
+  image:
+    name: alpine/kubectl:1.36.3@sha256:dae261106d5555008acede256b7102c8a6decde7209198434f5999f051460f57
+    entrypoint: [""]
+  environment:
+    name: production
+    action: prepare
+  script:
+    - |
+      set +x
+      set -eu -o pipefail
+      umask 077
+      if [ -n "${KUBE_CONTEXT:-}" ]; then
+        kubectl config use-context "$KUBE_CONTEXT"
+        kubectl config set-context --current --namespace=mihomo-collector
+        if [ -n "${HOMELAB_CA:-}" ] && [ -s "$HOMELAB_CA" ]; then
+          cluster="$(kubectl config view --minify -o jsonpath='{.clusters[0].name}')"
+          kubectl config set-cluster "$cluster" --certificate-authority="$HOMELAB_CA"
+        fi
+      else
+        export KUBECONFIG="${KUBE_CONFIG:?}"
+      fi
+      test -s "${COLLECTOR_CONFIG:?}"
+      if [ "$(sha256sum < "$COLLECTOR_CONFIG" | cut -d ' ' -f 1)" != "$(cat config.sha256)" ]; then
+        echo "COLLECTOR_CONFIG changed after validation. Restart the release." >&2
+        exit 1
+      fi
+      kubectl create secret generic mihomo-runtime --from-file=config.json="$COLLECTOR_CONFIG" --dry-run=client -o yaml |
+        kubectl apply --server-side --field-manager=gitlab-ci -f -
+      sed "s|__COLLECTOR_IMAGE__|$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA|g;s/__JOB_ID__/$CI_JOB_ID/g;s/__NODE_NAME__/${KUBE_NODE_NAME:?}/g" deploy/deployment.yaml |
+        kubectl apply --server-side --field-manager=gitlab-ci -f -
+      kubectl rollout status deployment/mihomo-collector --timeout=5m
+
+verify:
+  stage: verify
+  environment:
+    name: production
+    action: verify
+  image: node:24-bookworm-slim
+  script:
+    - NODE_EXTRA_CA_CERTS="$HOMELAB_CA" node deploy/verify.mjs

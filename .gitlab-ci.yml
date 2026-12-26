@@ -1,0 +1,84 @@
+workflow:
+  rules:
+    # Allow manual redeployments after a change to production variables.
+    - if: '$CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE != "push"'
+    - if: '$CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH && $CI_OPEN_MERGE_REQUESTS'
+      when: never
+    - if: &normal_diff '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || ($CI_COMMIT_BRANCH && $CI_COMMIT_BEFORE_SHA !~ /^0+$/)'
+      # Keep these paths in sync with .dockerignore and the deployment scripts.
+      changes: &pipeline_inputs
+        - .gitlab-ci.yml
+        - .dockerignore
+        - Dockerfile
+        - package*.json
+        - tsconfig.json
+        - next.config.ts
+        - postcss.config.mjs
+        - instrumentation.ts
+        - app/**/*
+        - components/**/*
+        - lib/**/*
+        - deploy/**/*
+    # A new branch has no previous SHA to diff against.
+    - if: &new_branch '$CI_COMMIT_BRANCH && $CI_COMMIT_BEFORE_SHA =~ /^0+$/'
+      changes:
+        compare_to: 'refs/heads/$CI_DEFAULT_BRANCH'
+        paths: *pipeline_inputs
+    - if: *normal_diff
+      changes: &tests [tests/**/*]
+      variables: &test_only { TEST_ONLY: "true" }
+    - if: *new_branch
+      changes:
+        compare_to: 'refs/heads/$CI_DEFAULT_BRANCH'
+        paths: *tests
+      variables: *test_only
+
+default:
+  tags: [docker, amd64]
+
+stages: [test, build, release]
+
+test:
+  stage: test
+  image: node:24-bookworm-slim
+  interruptible: true
+  rules:
+    - when: on_success
+  script:
+    - npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+    - npm run typecheck
+    - npm test
+
+build:
+  stage: build
+  image: docker:27
+  interruptible: true
+  rules:
+    - if: '$TEST_ONLY != "true"'
+  script:
+    - |
+      set -eu
+      image="$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+      docker build --platform linux/amd64 --provenance=false \
+        --build-arg "CACHE_SCOPE=$CI_PROJECT_ID-protected-$CI_COMMIT_REF_PROTECTED" \
+        --label "org.opencontainers.image.revision=$CI_COMMIT_SHA" -t "$image" .
+      if [ "${CI_COMMIT_BRANCH:-}" = "$CI_DEFAULT_BRANCH" ] && [ "$CI_COMMIT_REF_PROTECTED" = true ]; then
+        export DOCKER_CONFIG="$(mktemp -d)"
+        trap 'docker logout "$CI_REGISTRY" >/dev/null 2>&1 || true' EXIT
+        printf '%s' "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+        docker push "$image"
+      fi
+
+release:
+  stage: release
+  rules:
+    - if: '$TEST_ONLY != "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+  # Hold the lock through both rollout and live verification.
+  resource_group: production
+  environment:
+    name: production
+    url: https://$COLLECTOR_HOST
+  trigger:
+    include:
+      - local: deploy/production.yml
+    strategy: mirror
