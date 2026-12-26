@@ -1,0 +1,55 @@
+.digest-delivery {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.digest-delivery > div {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  gap: 8px;
+}
+
+.digest-delivery dt { color: var(--text); }
+.digest-delivery dd { margin: 0; color: var(--ink); font-weight: 550; }
+
+.digest-bar > .digest-delivery {
+  flex-basis: 100%;
+  grid-template-columns: 1fr 1.5fr 1fr 1.3fr;
+  gap: 12px 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.digest-bar > .digest-delivery > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.digest-bar > .digest-delivery dt { font-size: 12px; }
+.digest-layout .schedule-panel { grid-template-columns: minmax(0, 1fr); }
+.digest-layout .schedule-panel fieldset { min-width: 0; padding: 0; border: 0; }
+.digest-layout .schedule-panel h2, .digest-layout .notice { overflow-wrap: anywhere; }
+.digest-layout .notice button, .alerts-layout .notice button { flex-shrink: 0; }
+
+@media (max-width: 1000px) {
+  .digest-bar > .digest-delivery { grid-template-columns: 1fr 1.4fr; }
+}
+
+@media (max-width: 600px) {
+  .digest-layout .schedule-panel, .digest-layout .digest-bar { padding: 14px; }
+  .digest-bar > .digest-delivery { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .digest-bar > .digest-delivery > div {
+    display: grid;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .digest-actions { width: 100%; }
+  .digest-actions .action { flex-grow: 1; }
+}

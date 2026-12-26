@@ -1,0 +1,27 @@
+{
+  "dataDir": "./data",
+  "instances": [
+    {
+      "id": "home",
+      "name": "家庭",
+      "endpoint": "http://127.0.0.1:9090",
+      "secret": "",
+      "intervalMs": 2000,
+      "retentionDays": 90,
+      "transport": "auto",
+      "rollupAfterDays": 30,
+      "billingDay": 1
+    },
+    {
+      "id": "office",
+      "name": "办公室",
+      "endpoint": "http://127.0.0.1:9091",
+      "secret": "",
+      "intervalMs": 5000,
+      "retentionDays": 30,
+      "transport": "http",
+      "rollupAfterDays": 14,
+      "billingDay": 15
+    }
+  ]
+}

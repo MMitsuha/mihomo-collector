@@ -1,0 +1,90 @@
+.trend .legend,
+.trend .legend button {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.trend .legend button span {
+  max-width: none;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.heatmap .heatmap-body {
+  --day-width: 38px;
+  min-width: 0;
+  scroll-padding-inline: calc(var(--day-width) + 4px) 4px;
+}
+
+.heatmap .heatmap-grid {
+  /* Leave room for 24px targets, the gaps and the focus ring. */
+  min-width: calc(var(--day-width) + 24 * 28px + 4px);
+  padding: 0 4px 4px 0;
+}
+
+.heatmap .heat-day-label {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--surface);
+}
+
+.heatmap-grid .heat-cell:is(:hover, [data-active], :focus-visible) {
+  transform: none;
+}
+
+.heatmap-grid .heat-cell:hover:not([data-active]) {
+  border-color: transparent;
+}
+
+.heatmap-grid .heat-cell:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.heat-detail {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, auto);
+  align-items: center;
+  gap: 6px 24px;
+  padding: 10px 14px;
+  background: var(--tint);
+  color: var(--text);
+  border-radius: 9px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.heat-detail strong,
+.heat-detail b {
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.heat-detail div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+@media (max-width: 760px) {
+  .trend .legend { margin-right: 0; }
+  .heatmap .heat-cell { height: 28px; }
+  .heat-detail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 6px;
+    padding-inline: 10px;
+  }
+  .heat-detail strong { grid-column: 1 / -1; }
+  .heat-detail div {
+    flex-direction: column;
+    gap: 1px;
+    overflow-wrap: anywhere;
+  }
+}
